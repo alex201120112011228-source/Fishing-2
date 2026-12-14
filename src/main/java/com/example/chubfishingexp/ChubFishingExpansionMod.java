@@ -121,7 +121,7 @@ public class ChubFishingExpansionMod {
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
         for (Item item : ITEMS) {
-            if (item.getRegistryName().getPath().startsWith("fish_")) {
+            if (item.getRegistryName().getResourcePath().startsWith("fish_")) {
                 GameRegistry.addSmelting(item, new ItemStack(Items.COOKED_FISH), 0.35F);
             }
         }
@@ -233,7 +233,7 @@ public class ChubFishingExpansionMod {
         float bonus = 1.0F;
         for (ItemStack stack : player.inventory.mainInventory) {
             if (!stack.isEmpty() && stack.getItem().getRegistryName() != null) {
-                String name = stack.getItem().getRegistryName().getPath();
+                String name = stack.getItem().getRegistryName().getResourcePath();
                 if (name.startsWith("reel_")) {
                     bonus = Math.max(bonus, name.endsWith("fuego") ? 1.5F : 1.25F);
                 } else if (name.startsWith("line_")) {
