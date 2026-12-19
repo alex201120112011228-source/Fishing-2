@@ -4,7 +4,6 @@ import com.example.chubfishingexp.client.ChubFishing3DModelsBundle;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -15,13 +14,11 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
-import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegistryEvent;
-import net.minecraftforge.event.entity.player.ItemFishedEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
@@ -34,11 +31,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nonnull;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Random;
-import java.util.UUID;
 
 @Mod(
         modid = ChubFishingExpansionMod.MOD_ID,
@@ -53,10 +46,8 @@ public class ChubFishingExpansionMod {
             serverSide = "com.example.chubfishingexp.CommonProxy"
     )
     public static CommonProxy PROXY;
-    private static final Random RANDOM = new Random();
     private static final List<Item> ITEMS = new ArrayList<>();
     private static final List<Block> BLOCKS = new ArrayList<>();
-    private static final Map<UUID, Long> GROUNDBAITED_PLAYERS = new HashMap<>();
 
     private static final String[] FISH = {
             "bream", "white_bream", "pike", "grayling", "taimen", "catfish",
@@ -65,7 +56,7 @@ public class ChubFishingExpansionMod {
             "trout", "sturgeon", "sterlet", "burbot", "ruff", "bleak", "asp",
             "barbel", "dace", "minnow", "sculpin", "eel", "herring", "cod",
             "pollock", "flounder", "mahi_mahi", "marlin", "barracuda", "halibut",
-            "tilapia", "catla", "rudd"
+            "tilapia", "catla", "rudd", "chub"
     };
     private static final String[] BAITS = {
             "worm", "maggot", "corn", "boilie", "spinner_lure", "wobbler", "dough", "leech"
@@ -128,6 +119,7 @@ public class ChubFishingExpansionMod {
 
         KEEPNET = addBlock("keepnet", Material.CLOTH);
         FISHING_CHAIR = addBlock("fishing_chair", Material.WOOD);
+        ChubFishingCompleteSystem.initialize();
         MinecraftForge.EVENT_BUS.register(this);
     }
 
@@ -147,6 +139,7 @@ public class ChubFishingExpansionMod {
         GameRegistry.addShapedRecipe(new ResourceLocation(MOD_ID, "feather_float"), null,
                 new ItemStack(FEATHER_FLOAT), " F ", " R ", " W ",
                 'F', Items.FEATHER, 'R', Items.DYE, 'W', Items.STRING);
+        ChubFishingCompleteSystem.registerRecipes();
     }
 
     private static Item addItem(Item item, String name) {
@@ -155,6 +148,16 @@ public class ChubFishingExpansionMod {
         item.setCreativeTab(TAB);
         ITEMS.add(item);
         return item;
+    }
+
+    public static Item findItem(String name) {
+        for (Item item : ITEMS) {
+            if (item.getRegistryName() != null
+                    && name.equals(item.getRegistryName().getResourcePath())) {
+                return item;
+            }
+        }
+        return null;
     }
 
     private static Block addBlock(String name, Material material) {
@@ -211,65 +214,17 @@ public class ChubFishingExpansionMod {
 
     }
 
-    @SubscribeEvent
-    public void onFishCaught(ItemFishedEvent event) {
-        EntityPlayer player = event.getEntityPlayer();
-        if (player == null || player.world.isRemote) {
-            return;
-        }
-        Item rod = player.getHeldItemMainhand().getItem();
-        if (rod != FLOAT_ROD && rod != MIKADO_ROD) {
-            rod = player.getHeldItemOffhand().getItem();
-        }
-        if (rod != FLOAT_ROD && rod != MIKADO_ROD) {
-            return;
-        }
-        float chance = rod == MIKADO_ROD ? 0.5F : 0.3F;
-        long baitedUntil = GROUNDBAITED_PLAYERS.getOrDefault(
-                player.getUniqueID(), 0L);
-        boolean baited = player.world.getTotalWorldTime() < baitedUntil;
-        float tackleBonus = getTackleBonus(player);
-        if (baited) {
-            chance += 0.2F;
-        }
-        if (RANDOM.nextFloat() < Math.min(0.9F, chance * tackleBonus)) {
-            Item fish = ITEMS.get(RANDOM.nextInt(FISH.length) + 5);
-            EntityItem drop = new EntityItem(player.world,
-                    player.posX, player.posY + 0.5D, player.posZ, new ItemStack(fish));
-            player.world.spawnEntity(drop);
-            player.sendStatusMessage(new TextComponentString(
-                    TextFormatting.AQUA + "На крючке: " + new ItemStack(fish).getDisplayName()), true);
-        }
-    }
-
-    private static float getTackleBonus(EntityPlayer player) {
-        float bonus = 1.0F;
-        for (ItemStack stack : player.inventory.mainInventory) {
-            if (!stack.isEmpty() && stack.getItem().getRegistryName() != null) {
-                String name = stack.getItem().getRegistryName().getResourcePath();
-                if (name.startsWith("reel_")) {
-                    bonus = Math.max(bonus, name.endsWith("fuego") ? 1.5F : 1.25F);
-                } else if (name.startsWith("line_")) {
-                    bonus = Math.max(bonus, name.contains("braid") ? 1.2F : 1.1F);
-                }
-            }
-        }
-        return bonus;
-    }
-
     private static class GroundbaitItem extends Item {
         @Override
         public net.minecraft.util.ActionResult<ItemStack> onItemRightClick(
                 World world, EntityPlayer player, net.minecraft.util.EnumHand hand) {
             ItemStack stack = player.getHeldItem(hand);
             if (!world.isRemote) {
-                GROUNDBAITED_PLAYERS.put(
-                        player.getUniqueID(), world.getTotalWorldTime() + 600L);
+                ChubFishingCompleteSystem.dropGroundbaitAtSpot(world, player);
                 if (!player.capabilities.isCreativeMode) {
                     stack.shrink(1);
                 }
-                player.sendMessage(new TextComponentString(
-                        "Прикормка заброшена: клёв улучшен на 30 секунд."));
+                player.sendMessage(new TextComponentString("Прикормка заброшена в точку ловли."));
             }
             return new net.minecraft.util.ActionResult<>(
                     net.minecraft.util.EnumActionResult.SUCCESS, stack);

@@ -1,8 +1,8 @@
 [
   {
     "modid": "chubfishing_exp",
-    "name": "Chub Fishing Expansion",
-    "description": "Fishing expansion with 42 fish species, rods, tackle and fishing equipment for Minecraft 1.12.2.",
+    "name": "Chub Fishing: Fishing System",
+    "description": "Fishing expansion with 43 fish species, animated tackle, rig setup, bait, groundbait and angler encyclopedia for Minecraft 1.12.2.",
     "version": "${version}",
     "mcversion": "${mcversion}",
     "authorList": ["ChubFishingTeam"]

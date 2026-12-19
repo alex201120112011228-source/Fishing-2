@@ -28,7 +28,7 @@ public final class ChubFishing3DModelsBundle {
     public static void register(Item item, String id) {
         if (id.startsWith("fish_")) {
             FISH_ITEMS.put(item, id);
-        } else if (id.endsWith("_rod")) {
+        } else if (id.endsWith("_rod") || id.startsWith("rod_") || id.startsWith("feeder_")) {
             TACKLE_ITEMS.put(item, TackleType.ROD);
         } else if (id.startsWith("reel_")) {
             TACKLE_ITEMS.put(item, TackleType.REEL);
