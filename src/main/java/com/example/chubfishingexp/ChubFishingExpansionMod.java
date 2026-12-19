@@ -40,8 +40,7 @@ import java.util.UUID;
 @Mod(
         modid = ChubFishingExpansionMod.MOD_ID,
         name = "Chub Fishing Expansion",
-        version = ChubFishingExpansionMod.VERSION,
-        dependencies = "required-after:chubfishing"
+        version = ChubFishingExpansionMod.VERSION
 )
 public class ChubFishingExpansionMod {
     public static final String MOD_ID = "chubfishing_exp";
