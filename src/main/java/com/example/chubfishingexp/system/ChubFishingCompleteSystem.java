@@ -425,6 +425,11 @@ public final class ChubFishingCompleteSystem {
             event.getDrops().add(new ItemStack(fishItem));
         }
         player.sendStatusMessage(new TextComponentString("Поймано: " + result), true);
+        boolean feeder = rod.getRegistryName() != null
+                && rod.getRegistryName().getResourcePath().contains("feeder");
+        int lengthCm = Math.max(12, Math.round(weight * 24.0F)
+                + player.world.rand.nextInt(8));
+        ChubFishingExpansionSystem.startBite(player, caught.title, weight, lengthCm, 26.0F, feeder);
     }
 
     private static class EncyclopediaItem extends Item {
