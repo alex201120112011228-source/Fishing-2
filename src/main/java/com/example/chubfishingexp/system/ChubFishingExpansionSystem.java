@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.renderer.tileentity.TileEntityItemStackRenderer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemFishingRod;
@@ -360,7 +361,7 @@ public final class ChubFishingExpansionSystem {
                     null, new ItemStack(moto),
                     "ILI", "WCW", "IRI",
                     'I', Items.IRON_INGOT, 'L', Items.LEATHER, 'W', Items.BUCKET,
-                    'C', Items.CHEST, 'R', Items.REDSTONE);
+                    'C', Item.getItemFromBlock(Blocks.CHEST), 'R', Items.REDSTONE);
         }
     }
 
