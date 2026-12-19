@@ -21,6 +21,7 @@ import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.event.entity.player.ItemFishedEvent;
+import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
@@ -28,6 +29,8 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.fml.common.registry.EntityRegistry;
 import net.minecraftforge.fml.common.SidedProxy;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
@@ -191,6 +194,21 @@ public class ChubFishingExpansionMod {
         @SubscribeEvent
         public static void registerBlocks(RegistryEvent.Register<Block> event) {
             event.getRegistry().registerAll(BLOCKS.toArray(new Block[0]));
+        }
+
+        @SubscribeEvent
+        @SideOnly(Side.CLIENT)
+        public static void registerModels(ModelRegistryEvent event) {
+            for (Item item : ITEMS) {
+                ChubFishing3DModelsBundle.register(
+                        item, item.getRegistryName().getResourcePath());
+            }
+            for (Block block : BLOCKS) {
+                Item item = Item.getItemFromBlock(block);
+                ModelLoader.setCustomModelResourceLocation(item, 0,
+                        new net.minecraft.client.renderer.block.model.ModelResourceLocation(
+                                block.getRegistryName(), "inventory"));
+            }
         }
 
         @SubscribeEvent
