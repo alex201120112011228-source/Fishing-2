@@ -1,5 +1,6 @@
 package com.example.chubfishingexp;
 
+import com.example.chubfishingexp.client.ChubFishing3DModelsBundle;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;
@@ -21,16 +22,13 @@ import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.event.entity.player.ItemFishedEvent;
-import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.fml.common.registry.EntityRegistry;
+import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.fml.common.SidedProxy;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
@@ -101,7 +99,7 @@ public class ChubFishingExpansionMod {
         EntityRegistry.registerModEntity(
                 new ResourceLocation(MOD_ID, "chub"), EntityChub.class, "chub",
                 1, this, 64, 3, true);
-        EntityRegistry.registerEgg(EntityChub.class, 0x9A8557, 0xC56C38);
+        EntityRegistry.registerEgg(new ResourceLocation(MOD_ID, "chub"), 0x9A8557, 0xC56C38);
         PROXY.registerRenderers();
 
         FLOAT_ROD = addItem(new ItemFishingRod(), "float_rod");
@@ -211,21 +209,6 @@ public class ChubFishingExpansionMod {
             }
         }
 
-        @SubscribeEvent
-        @SideOnly(Side.CLIENT)
-        public static void registerModels(ModelRegistryEvent event) {
-            for (Item item : ITEMS) {
-                ModelLoader.setCustomModelResourceLocation(item, 0,
-                        new net.minecraft.client.renderer.block.model.ModelResourceLocation(
-                                item.getRegistryName(), "inventory"));
-            }
-            for (Block block : BLOCKS) {
-                Item item = Item.getItemFromBlock(block);
-                ModelLoader.setCustomModelResourceLocation(item, 0,
-                        new net.minecraft.client.renderer.block.model.ModelResourceLocation(
-                                block.getRegistryName(), "inventory"));
-            }
-        }
     }
 
     @SubscribeEvent

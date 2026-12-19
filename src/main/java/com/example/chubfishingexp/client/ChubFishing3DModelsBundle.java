@@ -159,7 +159,7 @@ public final class ChubFishing3DModelsBundle {
 
         public void renderAnimated(float scale, float phase, float amplitude,
                                    boolean tallDorsal, boolean longSnout) {
-            dorsal.scaleY = tallDorsal ? 1.6F : 1.0F;
+            dorsal.rotateAngleX = tallDorsal ? -0.12F : 0.0F;
             body.rotateAngleY = MathHelper.sin(phase) * 0.12F * amplitude;
             rear.rotateAngleY = MathHelper.sin(phase - 0.9F) * 0.3F * amplitude;
             tail.rotateAngleY = MathHelper.sin(phase - 1.8F) * 0.5F * amplitude;
@@ -232,8 +232,7 @@ public final class ChubFishing3DModelsBundle {
         public void renderAnimated(float scale, float rotorAngle, boolean fuegoAccent) {
             rotor.rotateAngleY = rotorAngle;
             handle.rotateAngleZ = rotorAngle * 0.5F;
-            spool.scaleX = fuegoAccent ? 1.06F : 1.0F;
-            spool.scaleZ = fuegoAccent ? 1.06F : 1.0F;
+            spool.rotateAngleZ = fuegoAccent ? 0.06F : 0.0F;
             body.render(scale);
         }
     }
