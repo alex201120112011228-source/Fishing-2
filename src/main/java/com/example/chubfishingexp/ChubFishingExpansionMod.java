@@ -1,6 +1,7 @@
 package com.example.chubfishingexp;
 
 import com.example.chubfishingexp.client.ChubFishing3DModelsBundle;
+import com.example.chubfishingexp.system.ChubFishingCompleteSystem;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;

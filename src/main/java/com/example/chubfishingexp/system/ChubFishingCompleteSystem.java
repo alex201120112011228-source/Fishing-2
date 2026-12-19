@@ -6,12 +6,12 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemFishingRod;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
@@ -336,7 +336,7 @@ public final class ChubFishingCompleteSystem {
         if (ITEMS.get(TackleItemKind.ENCYCLOPEDIA) != null) {
             GameRegistry.addShapelessRecipe(new ResourceLocation(ChubFishingExpansionMod.MOD_ID, "encyclopedia"),
                     null, new ItemStack(ITEMS.get(TackleItemKind.ENCYCLOPEDIA)),
-                    Items.BOOK, Items.FISHING_ROD);
+                    Ingredient.fromItem(Items.BOOK), Ingredient.fromItem(Items.FISHING_ROD));
         }
     }
 
@@ -385,7 +385,8 @@ public final class ChubFishingCompleteSystem {
         FEED_SPOTS.entrySet().removeIf(entry -> entry.getValue().expiresAt <= now);
         float feedBonus = 1.0F;
         for (Map.Entry<Long, FeedSpot> entry : FEED_SPOTS.entrySet()) {
-            if (new net.minecraft.util.math.BlockPos(entry.getKey()).distanceSq(player.getPosition()) <= 36.0D) {
+            if (net.minecraft.util.math.BlockPos.fromLong(entry.getKey())
+                    .distanceSq(player.getPosition()) <= 36.0D) {
                 feedBonus = Math.max(feedBonus, entry.getValue().power);
             }
         }
@@ -421,8 +422,7 @@ public final class ChubFishingCompleteSystem {
             rig.keepnetFish.add(result);
             saveRig(player, rig);
         } else {
-            event.getDrops().add(new EntityItem(player.world,
-                    player.posX, player.posY + 0.5D, player.posZ, new ItemStack(fishItem)));
+            event.getDrops().add(new ItemStack(fishItem));
         }
         player.sendStatusMessage(new TextComponentString("Поймано: " + result), true);
     }
@@ -434,18 +434,19 @@ public final class ChubFishingCompleteSystem {
             return new ActionResult<>(EnumActionResult.SUCCESS, player.getHeldItem(hand));
         }
 
-        private static float getInventoryBonus(EntityPlayer player, String prefix, float fallback) {
-            float bonus = fallback;
-            for (ItemStack stack : player.inventory.mainInventory) {
-                if (!stack.isEmpty() && stack.getItem().getRegistryName() != null
-                        && stack.getItem().getRegistryName().getResourcePath().startsWith(prefix)) {
-                    TackleItemKind kind = stack.getItem() == ITEMS.get(TackleItemKind.REEL_DAIWA_FUEGO)
-                            ? TackleItemKind.REEL_DAIWA_FUEGO : TackleItemKind.REEL_SHIMANO_SAHARA;
-                    bonus = Math.max(bonus, kind.bonus);
-                }
+    }
+
+    private static float getInventoryBonus(EntityPlayer player, String prefix, float fallback) {
+        float bonus = fallback;
+        for (ItemStack stack : player.inventory.mainInventory) {
+            if (!stack.isEmpty() && stack.getItem().getRegistryName() != null
+                    && stack.getItem().getRegistryName().getResourcePath().startsWith(prefix)) {
+                TackleItemKind kind = stack.getItem() == ITEMS.get(TackleItemKind.REEL_DAIWA_FUEGO)
+                        ? TackleItemKind.REEL_DAIWA_FUEGO : TackleItemKind.REEL_SHIMANO_SAHARA;
+                bonus = Math.max(bonus, kind.bonus);
             }
-            return bonus;
         }
+        return bonus;
     }
 
     @SideOnly(Side.CLIENT)
