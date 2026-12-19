@@ -404,20 +404,21 @@ public final class ChubFishingExpansionSystem {
             }
         }
 
-        @SideOnly(Side.CLIENT)
-        public static void sendAction(int action) {
-            NETWORK.sendToServer(new ActionMessage(action));
-        }
-
-        @SideOnly(Side.CLIENT)
-        public static void openComfortGui() {
-            EntityPlayer player = Minecraft.getMinecraft().player;
-            if (player != null) openMenu(player);
-        }
         if (!world.isRemote && world.getTotalWorldTime() % 10 == 0 && player instanceof EntityPlayerMP) {
             NETWORK.sendTo(new StateMessage(getFight(player).toNbt(), moto.toNbt()),
                     (EntityPlayerMP) player);
         }
+    }
+
+    @SideOnly(Side.CLIENT)
+    public static void sendAction(int action) {
+        NETWORK.sendToServer(new ActionMessage(action));
+    }
+
+    @SideOnly(Side.CLIENT)
+    public static void openComfortGui() {
+        EntityPlayer player = Minecraft.getMinecraft().player;
+        if (player != null) openMenu(player);
     }
 
     @SubscribeEvent
