@@ -460,6 +460,12 @@ public final class ChubFishingCompleteSystem {
     }
 
     @SideOnly(Side.CLIENT)
+    public static void openRigGui() {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (mc.player != null) openRigGui(mc.player);
+    }
+
+    @SideOnly(Side.CLIENT)
     private static final class RigConfigGui extends GuiScreen {
         private final EntityPlayer player;
         private final RigConfig config;
