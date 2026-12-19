@@ -24,11 +24,11 @@ import net.minecraft.util.text.TextComponentString;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.client.event.ModelRegistryEvent;
-import net.minecraftforge.common.network.NetworkRegistry;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.event.entity.player.ItemFishedEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
@@ -220,15 +220,6 @@ public final class ChubFishingCompleteSystem {
             return tag;
         }
 
-        private static final class FeedSpot {
-            private final float power;
-            private final long expiresAt;
-            private FeedSpot(float power, long expiresAt) {
-                this.power = power;
-                this.expiresAt = expiresAt;
-            }
-        }
-
         public static RigConfig fromNbt(@Nullable NBTTagCompound tag) {
             RigConfig config = new RigConfig();
             if (tag == null) return config;
@@ -259,6 +250,15 @@ public final class ChubFishingCompleteSystem {
             } catch (IllegalArgumentException ex) {
                 return fallback;
             }
+        }
+    }
+
+    private static final class FeedSpot {
+        private final float power;
+        private final long expiresAt;
+        private FeedSpot(float power, long expiresAt) {
+            this.power = power;
+            this.expiresAt = expiresAt;
         }
     }
 
@@ -467,7 +467,7 @@ public final class ChubFishingCompleteSystem {
         public void initGui() {
             buttonList.clear();
             int x = width / 2 - 110;
-            int y = height / 2 - 72;
+            int y = height / 2 - 102;
             buttonList.add(new GuiButton(1, x, y, 220, 20, "Леска: " + config.line.title));
             buttonList.add(new GuiButton(2, x, y + 23, 220, 20, "Крючок: " + config.hook.title));
             buttonList.add(new GuiButton(3, x, y + 46, 220, 20,
@@ -524,7 +524,7 @@ public final class ChubFishingCompleteSystem {
         @Override
         public void drawScreen(int mouseX, int mouseY, float partialTicks) {
             drawDefaultBackground();
-            drawCenteredString(fontRenderer, "Настройка снастей", width / 2, height / 2 - 94, 0xFFFFFF);
+            drawCenteredString(fontRenderer, "Настройка снастей", width / 2, height / 2 - 117, 0xFFFFFF);
             super.drawScreen(mouseX, mouseY, partialTicks);
         }
     }
