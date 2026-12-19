@@ -1,4 +1,5 @@
 itemGroup.chubfishing_exp_tab=Fishing Pro: Expedition
+entity.chubfishing_exp.chub.name=Chub
 tile.chubfishing_exp.keepnet.name=Keepnet
 tile.chubfishing_exp.fishing_chair.name=Fishing Chair
 item.chubfishing_exp.float_rod.name=Float Fishing Rod

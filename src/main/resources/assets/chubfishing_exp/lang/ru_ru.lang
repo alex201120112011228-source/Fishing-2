@@ -1,4 +1,5 @@
 itemGroup.chubfishing_exp_tab=Рыбалка Pro: Экспедиция
+entity.chubfishing_exp.chub.name=Голавль
 tile.chubfishing_exp.keepnet.name=Садок для рыбы
 tile.chubfishing_exp.fishing_chair.name=Рыболовный стул
 item.chubfishing_exp.float_rod.name=Поплавочная удочка

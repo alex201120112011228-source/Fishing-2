@@ -26,6 +26,8 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
+import net.minecraftforge.fml.common.registry.EntityRegistry;
+import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
@@ -45,6 +47,11 @@ import java.util.UUID;
 public class ChubFishingExpansionMod {
     public static final String MOD_ID = "chubfishing_exp";
     public static final String VERSION = "1.0.0";
+    @SidedProxy(
+            clientSide = "com.example.chubfishingexp.ClientProxy",
+            serverSide = "com.example.chubfishingexp.CommonProxy"
+    )
+    public static CommonProxy PROXY;
     private static final Random RANDOM = new Random();
     private static final List<Item> ITEMS = new ArrayList<>();
     private static final List<Block> BLOCKS = new ArrayList<>();
@@ -88,6 +95,12 @@ public class ChubFishingExpansionMod {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+        EntityRegistry.registerModEntity(
+                new ResourceLocation(MOD_ID, "chub"), EntityChub.class, "chub",
+                1, this, 64, 3, true);
+        EntityRegistry.registerEgg(EntityChub.class, 0x9A8557, 0xC56C38);
+        PROXY.registerRenderers();
+
         FLOAT_ROD = addItem(new ItemFishingRod(), "float_rod");
         FLOAT_ROD.setMaxDamage(320);
         MIKADO_ROD = addItem(new ItemFishingRod(), "mikado_princess_rod");
