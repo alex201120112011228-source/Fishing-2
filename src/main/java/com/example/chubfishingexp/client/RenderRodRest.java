@@ -6,6 +6,8 @@ import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
+import net.minecraft.client.Minecraft;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 
 import javax.annotation.Nullable;
@@ -25,6 +27,15 @@ public class RenderRodRest extends Render<EntityRodRest> {
         GlStateManager.translate((float) x, (float) y + 1.35F, (float) z);
         GlStateManager.rotate(180.0F, 0.0F, 0.0F, 1.0F);
         model.render(entity, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0625F);
+        ItemStack rod = entity.getStoredRod();
+        if (!rod.isEmpty()) {
+            GlStateManager.pushMatrix();
+            GlStateManager.rotate(-62.0F, 0.0F, 0.0F, 1.0F);
+            GlStateManager.translate(-0.65F, 0.25F, 0.0F);
+            Minecraft.getMinecraft().getRenderItem().renderItem(
+                    rod, net.minecraft.client.renderer.block.model.ItemCameraTransforms.TransformType.GROUND);
+            GlStateManager.popMatrix();
+        }
         GlStateManager.popMatrix();
     }
 

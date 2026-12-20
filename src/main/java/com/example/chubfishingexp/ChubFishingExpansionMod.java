@@ -48,7 +48,7 @@ import java.util.List;
 )
 public class ChubFishingExpansionMod {
     public static final String MOD_ID = "chubfishing_exp";
-    public static final String VERSION = "1.0.5";
+    public static final String VERSION = "1.0.6";
     @SidedProxy(
             clientSide = "com.example.chubfishingexp.ClientProxy",
             serverSide = "com.example.chubfishingexp.CommonProxy"

@@ -49,6 +49,7 @@ public class BlockFeederPlatform extends Block {
         if (player.getHeldItem(hand).getItem() instanceof ItemFishingRod) {
             EntityRodRest rest = new EntityRodRest(world);
             rest.setPosition(pos.getX() + hitX, pos.getY() + 0.35D, pos.getZ() + hitZ);
+            rest.setStoredRod(player.getHeldItem(hand));
             world.spawnEntity(rest);
             player.getHeldItem(hand).shrink(1);
         } else if (!player.isRiding()) {

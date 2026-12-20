@@ -47,6 +47,7 @@ public class BlockRodRest extends Block {
         if (!world.isRemote && player.getHeldItem(hand).getItem() instanceof ItemFishingRod) {
             EntityRodRest rest = new EntityRodRest(world);
             rest.setPosition(pos.getX() + 0.5D, pos.getY() + 0.2D, pos.getZ() + 0.5D);
+            rest.setStoredRod(player.getHeldItem(hand));
             world.spawnEntity(rest);
             player.getHeldItem(hand).shrink(1);
         }
