@@ -273,8 +273,8 @@ public final class ChubFishingCompleteSystem {
         bind(TackleItemKind.REEL_DAIWA_FUEGO, registered("reel_daiwa_fuego"));
         bind(TackleItemKind.CHAIR, Item.getItemFromBlock(ChubFishingExpansionMod.FISHING_CHAIR));
         bind(TackleItemKind.KEEPNET, Item.getItemFromBlock(ChubFishingExpansionMod.KEEPNET));
+        bind(TackleItemKind.PLATFORM, Item.getItemFromBlock(ChubFishingExpansionMod.FEEDER_PLATFORM));
         addItem(TackleItemKind.ROD_FEEDER_PRO, new ItemFishingRod().setMaxDamage(600));
-        addItem(TackleItemKind.PLATFORM, new Item());
         addItem(TackleItemKind.LANDING_NET, new Item().setMaxStackSize(1).setMaxDamage(180));
         addItem(TackleItemKind.ENCYCLOPEDIA, new EncyclopediaItem());
     }
@@ -315,6 +315,13 @@ public final class ChubFishingCompleteSystem {
         float power = (config.baseA.attraction + config.baseB.attraction) * 0.5F
                 * (config.aroma == GroundbaitAroma.NONE ? 1.0F : 1.25F);
         FEED_SPOTS.put(pos.toLong(), new FeedSpot(power, world.getTotalWorldTime() + 2400L));
+        for (int i = 0; i < 18; i++) {
+            world.spawnParticle(net.minecraft.util.EnumParticleTypes.SUSPENDED,
+                    pos.getX() + 0.5D + (world.rand.nextDouble() - 0.5D) * 2.0D,
+                    pos.getY() + 0.15D,
+                    pos.getZ() + 0.5D + (world.rand.nextDouble() - 0.5D) * 2.0D,
+                    0.0D, 0.015D, 0.0D);
+        }
         ChubFishingAllSoundsBundle.playAction(player,
                 ChubFishingAllSoundsBundle.ActionSound.GROUNDBAIT_THROW, 0.9F, 1.0F);
         player.sendMessage(new TextComponentString("Прикормка: " + config.baseA.title + " + "
@@ -336,6 +343,13 @@ public final class ChubFishingCompleteSystem {
             GameRegistry.addShapedRecipe(new ResourceLocation(ChubFishingExpansionMod.MOD_ID, "landing_net"),
                     null, new ItemStack(ITEMS.get(TackleItemKind.LANDING_NET)),
                     " SS", "S S", "  S", 'S', Items.STICK);
+        }
+        if (ChubFishingExpansionMod.ROD_REST != null) {
+            GameRegistry.addShapedRecipe(
+                    new ResourceLocation(ChubFishingExpansionMod.MOD_ID, "rod_rest"),
+                    null, new ItemStack(ChubFishingExpansionMod.ROD_REST),
+                    " I ", " I ", "ISI",
+                    'I', Items.IRON_INGOT, 'S', Items.STICK);
         }
         if (ITEMS.get(TackleItemKind.ENCYCLOPEDIA) != null) {
             GameRegistry.addShapelessRecipe(new ResourceLocation(ChubFishingExpansionMod.MOD_ID, "encyclopedia"),

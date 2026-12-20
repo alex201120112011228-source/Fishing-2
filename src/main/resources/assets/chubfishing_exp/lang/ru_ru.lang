@@ -103,6 +103,7 @@ item.chubfishing_exp.float_foam_diy_12g.name=Самодельный пенный
 item.chubfishing_exp.float_night_led_6g.name=Ночной поплавок с подсветкой 6 г
 item.chubfishing_exp.sonar_clip_module.name=Клипсовый модуль эхолота
 item.chubfishing_exp.izh_planeta_2_sidecar.name=ИЖ Планета-2 с коляской
+tile.chubfishing_exp.rod_rest.name=Рогатина для удочек
 subtitles.chubfishing_exp.action_cast_rod=Заброс снасти
 subtitles.chubfishing_exp.action_clip_set=Установка клипсы на катушке
 subtitles.chubfishing_exp.action_groundbait_mix=Смешивание прикормки

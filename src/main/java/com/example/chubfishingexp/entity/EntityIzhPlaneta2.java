@@ -13,7 +13,7 @@ public class EntityIzhPlaneta2 extends EntityBoat {
 
     public EntityIzhPlaneta2(World world) {
         super(world);
-        setSize(1.5F, 1.25F);
+        setSize(1.75F, 1.35F);
     }
 
     @Override

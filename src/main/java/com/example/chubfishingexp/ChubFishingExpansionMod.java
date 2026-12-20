@@ -1,7 +1,12 @@
 package com.example.chubfishingexp;
 
 import com.example.chubfishingexp.client.ChubFishing3DModelsBundle;
+import com.example.chubfishingexp.block.BlockFeederPlatform;
+import com.example.chubfishingexp.block.BlockFishingChair;
+import com.example.chubfishingexp.block.BlockRodRest;
+import com.example.chubfishingexp.entity.EntityFishingSeat;
 import com.example.chubfishingexp.entity.EntityIzhPlaneta2;
+import com.example.chubfishingexp.entity.EntityRodRest;
 import com.example.chubfishingexp.system.ChubFishingCompleteSystem;
 import com.example.chubfishingexp.system.ChubFishingExpansionSystem;
 import net.minecraft.block.Block;
@@ -43,7 +48,7 @@ import java.util.List;
 )
 public class ChubFishingExpansionMod {
     public static final String MOD_ID = "chubfishing_exp";
-    public static final String VERSION = "1.0.4";
+    public static final String VERSION = "1.0.5";
     @SidedProxy(
             clientSide = "com.example.chubfishingexp.ClientProxy",
             serverSide = "com.example.chubfishingexp.CommonProxy"
@@ -79,6 +84,8 @@ public class ChubFishingExpansionMod {
     public static Item HELPER_SUMMONER;
     public static Block KEEPNET;
     public static Block FISHING_CHAIR;
+    public static Block FEEDER_PLATFORM;
+    public static Block ROD_REST;
 
     public static final CreativeTabs TAB = new CreativeTabs(MOD_ID + "_tab") {
         @Override
@@ -96,6 +103,12 @@ public class ChubFishingExpansionMod {
         EntityRegistry.registerModEntity(
                 new ResourceLocation(MOD_ID, "izh_planeta_2"), EntityIzhPlaneta2.class,
                 "izh_planeta_2", 2, this, 80, 3, true);
+        EntityRegistry.registerModEntity(
+                new ResourceLocation(MOD_ID, "fishing_seat"), EntityFishingSeat.class,
+                "fishing_seat", 3, this, 64, 3, false);
+        EntityRegistry.registerModEntity(
+                new ResourceLocation(MOD_ID, "rod_rest"), EntityRodRest.class,
+                "rod_rest", 4, this, 64, 3, false);
         EntityRegistry.registerEgg(new ResourceLocation(MOD_ID, "izh_planeta_2"),
                 0x741C1C, 0xA8A79F);
         EntityRegistry.registerEgg(new ResourceLocation(MOD_ID, "chub"), 0x9A8557, 0xC56C38);
@@ -126,7 +139,9 @@ public class ChubFishingExpansionMod {
         }
 
         KEEPNET = addBlock("keepnet", Material.CLOTH);
-        FISHING_CHAIR = addBlock("fishing_chair", Material.WOOD);
+        FISHING_CHAIR = addCustomBlock(new BlockFishingChair(), "fishing_chair");
+        FEEDER_PLATFORM = addCustomBlock(new BlockFeederPlatform(), "platform");
+        ROD_REST = addCustomBlock(new BlockRodRest(), "rod_rest");
         ChubFishingCompleteSystem.initialize();
         ChubFishingExpansionSystem.initialize();
         MinecraftForge.EVENT_BUS.register(this);
@@ -171,12 +186,21 @@ public class ChubFishingExpansionMod {
 
     private static Block addBlock(String name, Material material) {
         Block block = new Block(material);
+        configureBlock(block,name);
+        return block;
+    }
+
+    private static Block addCustomBlock(Block block, String name) {
+        configureBlock(block, name);
+        return block;
+    }
+
+    private static void configureBlock(Block block, String name) {
         block.setRegistryName(MOD_ID, name);
         block.setUnlocalizedName(MOD_ID + "." + name);
         block.setHardness(0.8F);
         block.setCreativeTab(TAB);
         BLOCKS.add(block);
-        return block;
     }
 
     private static int foodValue(String id) {

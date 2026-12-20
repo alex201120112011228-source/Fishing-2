@@ -415,6 +415,15 @@ public final class ChubFishingExpansionSystem {
             ZONES.entrySet().removeIf(entry -> entry.getValue().expiresTick <= now);
             for (GroundbaitZone zone : ZONES.values()) {
                 zone.density = MathHelper.clamp(zone.density + 0.04F, 0.0F, 1.0F);
+                if (world.rand.nextFloat() < 0.35F) {
+                    world.spawnParticle(EnumParticleTypes.SUSPENDED,
+                            zone.pos.getX() + 0.5D,
+                            zone.pos.getY() + 0.2D,
+                            zone.pos.getZ() + 0.5D,
+                            (world.rand.nextDouble() - 0.5D) * 0.15D,
+                            0.02D,
+                            (world.rand.nextDouble() - 0.5D) * 0.15D);
+                }
             }
         }
 

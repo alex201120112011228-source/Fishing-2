@@ -97,7 +97,7 @@ public final class ChubFishing3DModelsBundle {
                     float phase = time * 0.28F;
                     fishModel.renderAnimated(0.0625F, phase, flop,
                             "grayling".equals(fishId.substring(5)),
-                            "pike".equals(fishId.substring(5)));
+                            "pike".equals(fishId.substring(5)), fishId);
                 } else {
                     TackleType tackle = TACKLE_ITEMS.get(item);
                     if (tackle == null) {
@@ -116,7 +116,8 @@ public final class ChubFishing3DModelsBundle {
                                     0.0F, 1.0F);
                         }
                         float sway = MathHelper.sin(time * 0.07F) * 0.03F;
-                        rodModel.renderAnimated(0.0625F, bend, sway, time);
+                        rodModel.renderAnimated(0.0625F, bend, sway, time,
+                                item.getRegistryName().getResourcePath());
                     } else if (tackle == TackleType.REEL) {
                         GlStateManager.scale(1.15F, 1.15F, 1.15F);
                         reelModel.renderAnimated(0.0625F, time * 0.45F,
@@ -191,7 +192,7 @@ public final class ChubFishing3DModelsBundle {
         }
 
         public void renderAnimated(float scale, float phase, float amplitude,
-                                   boolean tallDorsal, boolean longSnout) {
+                                   boolean tallDorsal, boolean longSnout, String fishId) {
             dorsal.rotateAngleX = tallDorsal ? -0.12F : 0.0F;
             body.rotateAngleY = MathHelper.sin(phase) * 0.12F * amplitude;
             rear.rotateAngleY = MathHelper.sin(phase - 0.9F) * 0.3F * amplitude;
@@ -199,7 +200,22 @@ public final class ChubFishing3DModelsBundle {
             float finFlap = MathHelper.cos(phase * 1.3F) * 0.3F * amplitude;
             leftFin.rotateAngleZ = -0.3F + finFlap;
             rightFin.rotateAngleZ = 0.3F - finFlap;
+            GlStateManager.pushMatrix();
+            if (fishId.contains("eel")) {
+                GlStateManager.scale(0.55F, 0.70F, 1.45F);
+            } else if (fishId.contains("catfish") || fishId.contains("sturgeon")) {
+                GlStateManager.scale(1.25F, 1.15F, 1.15F);
+            } else if (fishId.contains("pike") || fishId.contains("barracuda")
+                    || fishId.contains("swordfish") || fishId.contains("marlin")) {
+                GlStateManager.scale(0.82F, 0.82F, 1.45F);
+            } else if (fishId.contains("whale")) {
+                GlStateManager.scale(1.8F, 1.55F, 1.55F);
+            } else if (fishId.contains("dace") || fishId.contains("bleak")
+                    || fishId.contains("minnow")) {
+                GlStateManager.scale(0.65F, 0.65F, 0.95F);
+            }
             body.render(scale);
+            GlStateManager.popMatrix();
         }
     }
 
@@ -227,12 +243,20 @@ public final class ChubFishing3DModelsBundle {
             middle.addChild(tip);
         }
 
-        public void renderAnimated(float scale, float bend, float sway, float time) {
-            middle.rotateAngleX = bend * 0.32F + sway;
-            tip.rotateAngleX = bend * 0.78F + MathHelper.sin(time * 0.8F) * bend * 0.08F;
+        public void renderAnimated(float scale, float bend, float sway, float time, String rodId) {
+            float lengthFactor = rodId.contains("feeder") ? 1.25F
+                    : rodId.contains("bolognese") ? 1.18F
+                    : rodId.contains("workhorse") || rodId.contains("catana") ? 1.10F
+                    : rodId.contains("mikado") || rodId.contains("float") ? 0.92F : 1.0F;
+            middle.rotateAngleX = (bend * 0.32F + sway) * lengthFactor;
+            tip.rotateAngleX = bend * (rodId.contains("feeder") ? 1.05F : 0.78F)
+                    + MathHelper.sin(time * 0.8F) * bend * 0.08F;
+            GlStateManager.pushMatrix();
+            GlStateManager.scale(lengthFactor, lengthFactor, lengthFactor);
             handle.render(scale);
             reelSeat.render(scale);
             middle.render(scale);
+            GlStateManager.popMatrix();
         }
     }
 

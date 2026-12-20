@@ -5,6 +5,7 @@ import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.passive.EntityWaterMob;
+import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.world.World;
 
 public class EntityChub extends EntityWaterMob {
@@ -24,5 +25,24 @@ public class EntityChub extends EntityWaterMob {
         super.applyEntityAttributes();
         getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(6.0D);
         getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(0.6D);
+    }
+
+    @Override
+    public void onUpdate() {
+        super.onUpdate();
+        if (world.isRemote && isInWater() && ticksExisted % 14 == 0) {
+            world.spawnParticle(EnumParticleTypes.WATER_BUBBLE,
+                    posX - Math.sin(Math.toRadians(rotationYaw)) * 0.35D,
+                    posY + 0.25D,
+                    posZ + Math.cos(Math.toRadians(rotationYaw)) * 0.35D,
+                    0.0D, 0.025D, 0.0D);
+        }
+        if (!world.isRemote && isInWater()) {
+            if (motionX * motionX + motionZ * motionZ < 0.004D) {
+                float angle = rand.nextFloat() * 6.28318F;
+                motionX += Math.cos(angle) * 0.018D;
+                motionZ += Math.sin(angle) * 0.018D;
+            }
+        }
     }
 }

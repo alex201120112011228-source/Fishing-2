@@ -1,0 +1,9 @@
+{
+  "textures": {
+    "platform": "chubfishing_exp:blocks/platform"
+  },
+  "elements": [
+    {"from":[0,0,0],"to":[16,3,16],"faces":{"up":{"texture":"#platform"},"down":{"texture":"#platform"},"north":{"texture":"#platform"},"south":{"texture":"#platform"},"west":{"texture":"#platform"},"east":{"texture":"#platform"}}},
+    {"from":[1,3,1],"to":[15,5,15],"faces":{"up":{"texture":"#platform"},"down":{"texture":"#platform"},"north":{"texture":"#platform"},"south":{"texture":"#platform"},"west":{"texture":"#platform"},"east":{"texture":"#platform"}}}
+  ]
+}

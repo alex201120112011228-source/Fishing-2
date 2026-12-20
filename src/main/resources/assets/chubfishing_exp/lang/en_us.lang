@@ -91,5 +91,6 @@ item.chubfishing_exp.float_foam_diy_12g.name=12g DIY Foam Float
 item.chubfishing_exp.float_night_led_6g.name=6g LED Night Float
 item.chubfishing_exp.sonar_clip_module.name=Clip-On Sonar Module
 item.chubfishing_exp.izh_planeta_2_sidecar.name=IZH Planeta-2 with Sidecar
+tile.chubfishing_exp.rod_rest.name=Fishing Rod Rest
 entity.chubfishing_exp.izh_planeta_2.name=IZH Planeta-2 with Sidecar
 item.chubfishing_exp.rod_mikado_princess.name=Mikado Princess Rod
