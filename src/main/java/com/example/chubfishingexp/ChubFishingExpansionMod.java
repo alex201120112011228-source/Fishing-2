@@ -43,7 +43,7 @@ import java.util.List;
 )
 public class ChubFishingExpansionMod {
     public static final String MOD_ID = "chubfishing_exp";
-    public static final String VERSION = "1.0.3";
+    public static final String VERSION = "1.0.4";
     @SidedProxy(
             clientSide = "com.example.chubfishingexp.ClientProxy",
             serverSide = "com.example.chubfishingexp.CommonProxy"
@@ -96,6 +96,8 @@ public class ChubFishingExpansionMod {
         EntityRegistry.registerModEntity(
                 new ResourceLocation(MOD_ID, "izh_planeta_2"), EntityIzhPlaneta2.class,
                 "izh_planeta_2", 2, this, 80, 3, true);
+        EntityRegistry.registerEgg(new ResourceLocation(MOD_ID, "izh_planeta_2"),
+                0x741C1C, 0xA8A79F);
         EntityRegistry.registerEgg(new ResourceLocation(MOD_ID, "chub"), 0x9A8557, 0xC56C38);
         PROXY.registerRenderers();
 

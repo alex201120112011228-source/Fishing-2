@@ -26,8 +26,9 @@ public class RenderIzhPlaneta2 extends Render<EntityIzhPlaneta2> {
                          float yaw, float partialTicks) {
         bindEntityTexture(entity);
         GlStateManager.pushMatrix();
-        GlStateManager.translate((float) x, (float) y + 1.15F, (float) z);
-        GlStateManager.rotate(180.0F - yaw, 0.0F, 1.0F, 0.0F);
+        GlStateManager.translate((float) x, (float) y + 0.28F, (float) z);
+        GlStateManager.rotate(90.0F - yaw, 0.0F, 1.0F, 0.0F);
+        GlStateManager.scale(1.0F, 1.0F, 1.0F);
         float wheel = entity.ticksExisted + partialTicks;
         float vibration = entity.isRunning()
                 ? (float) Math.sin(wheel * 0.5F) * 0.012F : 0.0F;

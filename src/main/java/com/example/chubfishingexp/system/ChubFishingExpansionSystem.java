@@ -244,6 +244,10 @@ public final class ChubFishingExpansionSystem {
         state.floatSubmerged = !feeder;
         state.fishPull = MathHelper.clamp(weightKg / 6.0F, 0.15F, 0.95F);
         saveFight(player, state);
+        ChubFishingAllSoundsBundle.playAction(player,
+                feeder ? ChubFishingAllSoundsBundle.ActionSound.BITE_QUIVERTIP
+                        : ChubFishingAllSoundsBundle.ActionSound.BITE_FLOAT,
+                1.0F, 1.0F);
     }
 
     public static String strikeAndHook(EntityPlayer player) {
@@ -376,7 +380,12 @@ public final class ChubFishingExpansionSystem {
         for (Item item : ITEMS.values()) {
             ModelLoader.setCustomModelResourceLocation(item, 0,
                     new ModelResourceLocation(item.getRegistryName(), "inventory"));
-            item.setTileEntityItemStackRenderer(renderer);
+            if (item == ITEMS.get(ExpansionItemKind.IZH_PLANETA_2_SIDECAR)) {
+                item.setTileEntityItemStackRenderer(renderer);
+            } else {
+                ChubFishing3DModelsBundle.register(
+                        item, item.getRegistryName().getResourcePath());
+            }
         }
     }
 

@@ -436,10 +436,6 @@ public final class ChubFishingCompleteSystem {
         int lengthCm = Math.max(12, Math.round(weight * 24.0F)
                 + player.world.rand.nextInt(8));
         ChubFishingExpansionSystem.startBite(player, caught.title, weight, lengthCm, 26.0F, feeder);
-        ChubFishingAllSoundsBundle.playAction(player,
-                feeder ? ChubFishingAllSoundsBundle.ActionSound.BITE_QUIVERTIP
-                        : ChubFishingAllSoundsBundle.ActionSound.BITE_FLOAT,
-                1.0F, 1.0F);
         ChubFishingAllSoundsBundle.playFishSearchAndCatch(player, caught.id, true);
     }
 
