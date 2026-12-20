@@ -1,6 +1,7 @@
 package com.example.chubfishingexp.system;
 
 import com.example.chubfishingexp.ChubFishingExpansionMod;
+import com.example.chubfishingexp.client.ChubFishing3DModelsBundle;
 import com.example.chubfishingexp.client.models.ChubFishingHdModelsSuite;
 import com.example.chubfishingexp.client.sound.ChubFishingAllSoundsBundle;
 import com.example.chubfishingexp.entity.EntityIzhPlaneta2;
