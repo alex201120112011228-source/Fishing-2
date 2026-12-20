@@ -1,0 +1,485 @@
+{
+  "action_cast_rod": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_cast_rod",
+    "sounds": [
+      "chubfishing_exp:action_cast_rod"
+    ]
+  },
+  "action_clip_set": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_clip_set",
+    "sounds": [
+      "chubfishing_exp:action_clip_set"
+    ]
+  },
+  "action_groundbait_mix": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_groundbait_mix",
+    "sounds": [
+      "chubfishing_exp:action_groundbait_mix"
+    ]
+  },
+  "action_groundbait_throw": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_groundbait_throw",
+    "sounds": [
+      "chubfishing_exp:action_groundbait_throw"
+    ]
+  },
+  "action_sonar_scan": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_sonar_scan",
+    "sounds": [
+      "chubfishing_exp:action_sonar_scan"
+    ]
+  },
+  "action_fish_search_ping": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_fish_search_ping",
+    "sounds": [
+      "chubfishing_exp:action_fish_search_ping"
+    ]
+  },
+  "action_bite_quivertip": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_bite_quivertip",
+    "sounds": [
+      "chubfishing_exp:action_bite_quivertip"
+    ]
+  },
+  "action_bite_float": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_bite_float",
+    "sounds": [
+      "chubfishing_exp:action_bite_float"
+    ]
+  },
+  "action_strike_hook": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_strike_hook",
+    "sounds": [
+      "chubfishing_exp:action_strike_hook"
+    ]
+  },
+  "action_reel_turn": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_reel_turn",
+    "sounds": [
+      "chubfishing_exp:action_reel_turn"
+    ]
+  },
+  "action_drag_scream": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_drag_scream",
+    "sounds": [
+      "chubfishing_exp:action_drag_scream"
+    ]
+  },
+  "action_line_snap": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_line_snap",
+    "sounds": [
+      "chubfishing_exp:action_line_snap"
+    ]
+  },
+  "action_fish_escape": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_fish_escape",
+    "sounds": [
+      "chubfishing_exp:action_fish_escape"
+    ]
+  },
+  "action_landing_net": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_landing_net",
+    "sounds": [
+      "chubfishing_exp:action_landing_net"
+    ]
+  },
+  "action_keepnet_put": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_keepnet_put",
+    "sounds": [
+      "chubfishing_exp:action_keepnet_put"
+    ]
+  },
+  "action_chair_deploy": {
+    "category": "block",
+    "subtitle": "subtitles.chubfishing_exp.action_chair_deploy",
+    "sounds": [
+      "chubfishing_exp:action_chair_deploy"
+    ]
+  },
+  "action_platform_deploy": {
+    "category": "block",
+    "subtitle": "subtitles.chubfishing_exp.action_platform_deploy",
+    "sounds": [
+      "chubfishing_exp:action_platform_deploy"
+    ]
+  },
+  "action_sidecar_store": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_sidecar_store",
+    "sounds": [
+      "chubfishing_exp:action_sidecar_store"
+    ]
+  },
+  "action_moto_refuel": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_moto_refuel",
+    "sounds": [
+      "chubfishing_exp:action_moto_refuel"
+    ]
+  },
+  "action_moto_start": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.action_moto_start",
+    "sounds": [
+      "chubfishing_exp:action_moto_start"
+    ]
+  },
+  "action_moto_idle": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.action_moto_idle",
+    "sounds": [
+      "chubfishing_exp:action_moto_idle"
+    ]
+  },
+  "action_moto_rev": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.action_moto_rev",
+    "sounds": [
+      "chubfishing_exp:action_moto_rev"
+    ]
+  },
+  "action_moto_exhaust_pop": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.action_moto_exhaust_pop",
+    "sounds": [
+      "chubfishing_exp:action_moto_exhaust_pop"
+    ]
+  },
+  "action_gui_click": {
+    "category": "master",
+    "subtitle": "subtitles.chubfishing_exp.action_gui_click",
+    "sounds": [
+      "chubfishing_exp:action_gui_click"
+    ]
+  },
+  "action_encyclopedia_open": {
+    "category": "player",
+    "subtitle": "subtitles.chubfishing_exp.action_encyclopedia_open",
+    "sounds": [
+      "chubfishing_exp:action_encyclopedia_open"
+    ]
+  },
+  "rais_batya_caught_joy": {
+    "category": "voice",
+    "subtitle": "subtitles.chubfishing_exp.rais_batya_caught_joy",
+    "sounds": [
+      "chubfishing_exp:rais_batya_caught_joy"
+    ]
+  },
+  "fish_chub": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_chub",
+    "sounds": [
+      "chubfishing_exp:fish_chub"
+    ]
+  },
+  "fish_white_bream": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_white_bream",
+    "sounds": [
+      "chubfishing_exp:fish_white_bream"
+    ]
+  },
+  "fish_roach": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_roach",
+    "sounds": [
+      "chubfishing_exp:fish_roach"
+    ]
+  },
+  "fish_bleak": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_bleak",
+    "sounds": [
+      "chubfishing_exp:fish_bleak"
+    ]
+  },
+  "fish_gudgeon": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_gudgeon",
+    "sounds": [
+      "chubfishing_exp:fish_gudgeon"
+    ]
+  },
+  "fish_pike": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_pike",
+    "sounds": [
+      "chubfishing_exp:fish_pike"
+    ]
+  },
+  "fish_asp": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_asp",
+    "sounds": [
+      "chubfishing_exp:fish_asp"
+    ]
+  },
+  "fish_perch": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_perch",
+    "sounds": [
+      "chubfishing_exp:fish_perch"
+    ]
+  },
+  "fish_grayling": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_grayling",
+    "sounds": [
+      "chubfishing_exp:fish_grayling"
+    ]
+  },
+  "fish_burbot": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_burbot",
+    "sounds": [
+      "chubfishing_exp:fish_burbot"
+    ]
+  },
+  "fish_zander": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_zander",
+    "sounds": [
+      "chubfishing_exp:fish_zander"
+    ]
+  },
+  "fish_bream": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_bream",
+    "sounds": [
+      "chubfishing_exp:fish_bream"
+    ]
+  },
+  "fish_carp": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_carp",
+    "sounds": [
+      "chubfishing_exp:fish_carp"
+    ]
+  },
+  "fish_crucian_carp": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_crucian_carp",
+    "sounds": [
+      "chubfishing_exp:fish_crucian_carp"
+    ]
+  },
+  "fish_tench": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_tench",
+    "sounds": [
+      "chubfishing_exp:fish_tench"
+    ]
+  },
+  "fish_ide": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_ide",
+    "sounds": [
+      "chubfishing_exp:fish_ide"
+    ]
+  },
+  "fish_rudd": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_rudd",
+    "sounds": [
+      "chubfishing_exp:fish_rudd"
+    ]
+  },
+  "fish_minnow": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_minnow",
+    "sounds": [
+      "chubfishing_exp:fish_minnow"
+    ]
+  },
+  "fish_dace": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_dace",
+    "sounds": [
+      "chubfishing_exp:fish_dace"
+    ]
+  },
+  "fish_ruff": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_ruff",
+    "sounds": [
+      "chubfishing_exp:fish_ruff"
+    ]
+  },
+  "fish_barbel": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_barbel",
+    "sounds": [
+      "chubfishing_exp:fish_barbel"
+    ]
+  },
+  "fish_sterlet": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_sterlet",
+    "sounds": [
+      "chubfishing_exp:fish_sterlet"
+    ]
+  },
+  "fish_sturgeon": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_sturgeon",
+    "sounds": [
+      "chubfishing_exp:fish_sturgeon"
+    ]
+  },
+  "fish_taimen": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_taimen",
+    "sounds": [
+      "chubfishing_exp:fish_taimen"
+    ]
+  },
+  "fish_catfish": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_catfish",
+    "sounds": [
+      "chubfishing_exp:fish_catfish"
+    ]
+  },
+  "fish_trout": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_trout",
+    "sounds": [
+      "chubfishing_exp:fish_trout"
+    ]
+  },
+  "fish_eel": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_eel",
+    "sounds": [
+      "chubfishing_exp:fish_eel"
+    ]
+  },
+  "fish_sculpin": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_sculpin",
+    "sounds": [
+      "chubfishing_exp:fish_sculpin"
+    ]
+  },
+  "fish_salmon": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_salmon",
+    "sounds": [
+      "chubfishing_exp:fish_salmon"
+    ]
+  },
+  "fish_cod": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_cod",
+    "sounds": [
+      "chubfishing_exp:fish_cod"
+    ]
+  },
+  "fish_herring": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_herring",
+    "sounds": [
+      "chubfishing_exp:fish_herring"
+    ]
+  },
+  "fish_chub_mackerel": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_chub_mackerel",
+    "sounds": [
+      "chubfishing_exp:fish_chub_mackerel"
+    ]
+  },
+  "fish_flounder": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_flounder",
+    "sounds": [
+      "chubfishing_exp:fish_flounder"
+    ]
+  },
+  "fish_pollock": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_pollock",
+    "sounds": [
+      "chubfishing_exp:fish_pollock"
+    ]
+  },
+  "fish_halibut": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_halibut",
+    "sounds": [
+      "chubfishing_exp:fish_halibut"
+    ]
+  },
+  "fish_tuna": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_tuna",
+    "sounds": [
+      "chubfishing_exp:fish_tuna"
+    ]
+  },
+  "fish_mahi_mahi": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_mahi_mahi",
+    "sounds": [
+      "chubfishing_exp:fish_mahi_mahi"
+    ]
+  },
+  "fish_swordfish": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_swordfish",
+    "sounds": [
+      "chubfishing_exp:fish_swordfish"
+    ]
+  },
+  "fish_marlin": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_marlin",
+    "sounds": [
+      "chubfishing_exp:fish_marlin"
+    ]
+  },
+  "fish_barracuda": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_barracuda",
+    "sounds": [
+      "chubfishing_exp:fish_barracuda"
+    ]
+  },
+  "fish_tilapia": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_tilapia",
+    "sounds": [
+      "chubfishing_exp:fish_tilapia"
+    ]
+  },
+  "fish_catla": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_catla",
+    "sounds": [
+      "chubfishing_exp:fish_catla"
+    ]
+  },
+  "fish_whale": {
+    "category": "neutral",
+    "subtitle": "subtitles.chubfishing_exp.fish_whale",
+    "sounds": [
+      "chubfishing_exp:fish_whale"
+    ]
+  }
+}

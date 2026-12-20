@@ -2,6 +2,7 @@ package com.example.chubfishingexp.system;
 
 import com.example.chubfishingexp.ChubFishingExpansionMod;
 import com.example.chubfishingexp.client.ChubFishing3DModelsBundle;
+import com.example.chubfishingexp.client.sound.ChubFishingAllSoundsBundle;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
@@ -29,6 +30,7 @@ import net.minecraftforge.event.entity.player.ItemFishedEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
+import net.minecraftforge.fml.common.network.ByteBufUtils;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
@@ -313,6 +315,8 @@ public final class ChubFishingCompleteSystem {
         float power = (config.baseA.attraction + config.baseB.attraction) * 0.5F
                 * (config.aroma == GroundbaitAroma.NONE ? 1.0F : 1.25F);
         FEED_SPOTS.put(pos.toLong(), new FeedSpot(power, world.getTotalWorldTime() + 2400L));
+        ChubFishingAllSoundsBundle.playAction(player,
+                ChubFishingAllSoundsBundle.ActionSound.GROUNDBAIT_THROW, 0.9F, 1.0F);
         player.sendMessage(new TextComponentString("Прикормка: " + config.baseA.title + " + "
                 + config.baseB.title + " (" + config.aroma.title + ")"));
     }
@@ -410,12 +414,14 @@ public final class ChubFishingCompleteSystem {
         FishSpecies caught = pool.get(player.world.rand.nextInt(pool.size()));
         float weight = caught.minKg + player.world.rand.nextFloat() * (caught.maxKg - caught.minKg);
         if (weight > rig.line.breakingKg && !rig.hasLandingNet) {
+            event.getDrops().clear();
             player.sendStatusMessage(new TextComponentString("Обрыв лески — трофей ушёл."), true);
             return;
         }
         Item fishItem = Item.REGISTRY.getObject(
                 new ResourceLocation(ChubFishingExpansionMod.MOD_ID, "fish_" + caught.id));
         if (fishItem == null || fishItem == Items.AIR) return;
+        event.getDrops().clear();
         String result = caught.title + " (" + String.format(Locale.ROOT, "%.2f кг", weight)
                 + ", поводок " + rig.leader.cm + " см)";
         if (rig.hasKeepnet) {
@@ -430,6 +436,11 @@ public final class ChubFishingCompleteSystem {
         int lengthCm = Math.max(12, Math.round(weight * 24.0F)
                 + player.world.rand.nextInt(8));
         ChubFishingExpansionSystem.startBite(player, caught.title, weight, lengthCm, 26.0F, feeder);
+        ChubFishingAllSoundsBundle.playAction(player,
+                feeder ? ChubFishingAllSoundsBundle.ActionSound.BITE_QUIVERTIP
+                        : ChubFishingAllSoundsBundle.ActionSound.BITE_FLOAT,
+                1.0F, 1.0F);
+        ChubFishingAllSoundsBundle.playFishSearchAndCatch(player, caught.id, true);
     }
 
     private static class EncyclopediaItem extends Item {
@@ -547,26 +558,11 @@ public final class ChubFishingCompleteSystem {
         private UpdateRigMessage(RigConfig config) { this.config = config; }
         @Override
         public void fromBytes(ByteBuf buf) {
-            config = new RigConfig();
-            config.line = LineType.values()[buf.readByte()];
-            config.hook = HookSize.values()[buf.readByte()];
-            config.leader = LeaderLength.values()[buf.readByte()];
-            config.bait = BaitType.values()[buf.readByte()];
-            config.clipMeters = MathHelper.clamp(buf.readInt(), 5, 60);
-            config.targetFeedMeters = MathHelper.clamp(buf.readInt(), 5, 60);
-            config.hasKeepnet = buf.readBoolean();
-            config.hasLandingNet = buf.readBoolean();
+            config = RigConfig.fromNbt(ByteBufUtils.readTag(buf));
         }
         @Override
         public void toBytes(ByteBuf buf) {
-            buf.writeByte(config.line.ordinal());
-            buf.writeByte(config.hook.ordinal());
-            buf.writeByte(config.leader.ordinal());
-            buf.writeByte(config.bait.ordinal());
-            buf.writeInt(config.clipMeters);
-            buf.writeInt(config.targetFeedMeters);
-            buf.writeBoolean(config.hasKeepnet);
-            buf.writeBoolean(config.hasLandingNet);
+            ByteBufUtils.writeTag(buf, config.toNbt());
         }
     }
 

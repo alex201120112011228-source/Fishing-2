@@ -1,6 +1,8 @@
 package com.example.chubfishingexp.system;
 
 import com.example.chubfishingexp.ChubFishingExpansionMod;
+import com.example.chubfishingexp.client.models.ChubFishingHdModelsSuite;
+import com.example.chubfishingexp.client.sound.ChubFishingAllSoundsBundle;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
@@ -445,34 +447,61 @@ public final class ChubFishingExpansionSystem {
 
     private static void runAction(EntityPlayer player, int action) {
         switch (action) {
-            case 1:
+            case 1: {
+                boolean hadBite = getFight(player).biteAlert;
                 player.sendMessage(new TextComponentString(strikeAndHook(player)));
+                if (hadBite) {
+                    ChubFishingAllSoundsBundle.playAction(player,
+                            ChubFishingAllSoundsBundle.ActionSound.STRIKE_HOOK, 0.9F, 1.0F);
+                }
                 break;
+            }
             case 2: {
+                boolean wasReeling = getFight(player).active;
                 Item rodItem = player.getHeldItemMainhand().getItem();
                 RodCatalog rod = rodItem.getRegistryName() != null
                         && rodItem.getRegistryName().getResourcePath().contains("feeder")
                         ? RodCatalog.FEEDER_RIVER_100 : RodCatalog.MIKADO_PRINCESS;
                 String result = reelInStep(player, rod, 0.45F, true);
+                if (wasReeling && !result.isEmpty()) {
+                    ChubFishingAllSoundsBundle.ActionSound sound =
+                            result.startsWith("Обрыв!")
+                                    ? ChubFishingAllSoundsBundle.ActionSound.LINE_SNAP
+                                    : result.startsWith("Трофей")
+                                    ? ChubFishingAllSoundsBundle.ActionSound.LANDING_NET
+                                    : ChubFishingAllSoundsBundle.ActionSound.REEL_TURN;
+                    ChubFishingAllSoundsBundle.playAction(player, sound, 0.9F, 1.0F);
+                }
                 if (!result.isEmpty()) player.sendMessage(new TextComponentString(result));
                 break;
             }
             case 3:
+                ChubFishingAllSoundsBundle.playAction(player,
+                        ChubFishingAllSoundsBundle.ActionSound.SONAR_SCAN, 0.9F, 1.0F);
+                ChubFishingAllSoundsBundle.playFishSearchAndCatch(player, null, false);
                 player.sendMessage(new TextComponentString(readSonarOverlay(
                         player.world, player.getPosition())));
                 break;
             case 4:
                 refuelMoto(player, 5.0F);
+                ChubFishingAllSoundsBundle.playAction(player,
+                        ChubFishingAllSoundsBundle.ActionSound.MOTO_REFUEL, 0.9F, 1.0F);
                 player.sendMessage(new TextComponentString("Бак ИЖ Планета-2 пополнен на 5 л."));
                 break;
             case 5: {
                 boolean stored = storeRodInSidecar(player, player.getHeldItemMainhand());
+                if (stored) {
+                    ChubFishingAllSoundsBundle.playAction(player,
+                            ChubFishingAllSoundsBundle.ActionSound.SIDECAR_STORE, 0.9F, 1.0F);
+                }
                 player.sendMessage(new TextComponentString(stored
                         ? "Удочка уложена в коляску." : "Коляска полна или в руке пусто."));
                 break;
             }
             case 6:
                 addGroundbaitZone(player.world, player.getPosition(), 1.35F, 3600L);
+                ChubFishingAllSoundsBundle.playAction(player,
+                        ChubFishingAllSoundsBundle.ActionSound.GROUNDBAIT_THROW, 0.9F, 1.0F);
                 player.sendMessage(new TextComponentString("Точка закормлена, рыба подходит быстрее."));
                 break;
             default:
@@ -582,7 +611,10 @@ public final class ChubFishingExpansionSystem {
 
     @SideOnly(Side.CLIENT)
     public static final class ExpansionRenderer extends TileEntityItemStackRenderer {
-        private final IzhPlaneta2SidecarModel motoModel = new IzhPlaneta2SidecarModel();
+        private final ChubFishingHdModelsSuite.ModelIzhPlaneta2SidecarHd motoModel =
+                new ChubFishingHdModelsSuite.ModelIzhPlaneta2SidecarHd();
+        private final ChubFishingHdModelsSuite.ModelFeederRodRigHd feederModel =
+                new ChubFishingHdModelsSuite.ModelFeederRodRigHd();
         private final FloatAndQuiverModel tackleModel = new FloatAndQuiverModel();
         private static final ResourceLocation TEX_MOTO =
                 new ResourceLocation(MODID, "textures/items/izh_planeta_2_sidecar_64.png");
@@ -609,8 +641,8 @@ public final class ChubFishingExpansionSystem {
                     float vibration = moto.engineRunning ? MathHelper.sin(time * 1.6F) * 0.015F : 0.0F;
                     GlStateManager.translate(0.0F, -0.25F + vibration, 0.0F);
                     GlStateManager.scale(0.85F, 0.85F, 0.85F);
-                    motoModel.render(0.0625F, moto.wheelAngle + time * speed,
-                            !moto.sidecarRods.isEmpty());
+                    motoModel.renderAnimated(player, moto.wheelAngle + time * speed, 0.0F,
+                            vibration, !moto.sidecarRods.isEmpty(), 0.0625F);
                 } else {
                     mc.getTextureManager().bindTexture(TEX_TACKLE);
                     FightState fight = player == null ? new FightState() : getFight(player);
@@ -621,7 +653,12 @@ public final class ChubFishingExpansionSystem {
                             ? -0.35F + MathHelper.sin(time * 0.9F) * 0.08F
                             : MathHelper.sin(time * 0.12F) * 0.05F;
                     float loadBend = fight.active ? fight.lineTension * 0.65F : 0.0F;
-                    tackleModel.render(0.0625F, tipBend + loadBend, floatBob);
+                    if (path.contains("feeder")) {
+                        feederModel.renderRig(time, tipBend, loadBend, time * 0.45F,
+                                false, 0.0625F);
+                    } else {
+                        tackleModel.render(0.0625F, tipBend + loadBend, floatBob);
+                    }
                 }
             } finally {
                 GlStateManager.disableRescaleNormal();
