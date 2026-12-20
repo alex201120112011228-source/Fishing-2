@@ -2,6 +2,8 @@ package com.example.chubfishingexp;
 
 import com.example.chubfishingexp.system.ChubFishingCompleteSystem;
 import com.example.chubfishingexp.system.ChubFishingExpansionSystem;
+import com.example.chubfishingexp.entity.EntityIzhPlaneta2;
+import com.example.chubfishingexp.client.RenderIzhPlaneta2;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.client.settings.KeyBinding;
@@ -21,6 +23,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void registerRenderers() {
         RenderingRegistry.registerEntityRenderingHandler(EntityChub.class, RenderChub::new);
+        RenderingRegistry.registerEntityRenderingHandler(EntityIzhPlaneta2.class, RenderIzhPlaneta2::new);
         registerKey("strike_or_reel", Keyboard.KEY_R);
         registerKey("open_rig_gui", Keyboard.KEY_J);
         registerKey("open_comfort_gui", Keyboard.KEY_K);

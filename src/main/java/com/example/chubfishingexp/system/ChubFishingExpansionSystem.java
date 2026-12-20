@@ -3,6 +3,7 @@ package com.example.chubfishingexp.system;
 import com.example.chubfishingexp.ChubFishingExpansionMod;
 import com.example.chubfishingexp.client.models.ChubFishingHdModelsSuite;
 import com.example.chubfishingexp.client.sound.ChubFishingAllSoundsBundle;
+import com.example.chubfishingexp.entity.EntityIzhPlaneta2;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
@@ -339,7 +340,8 @@ public final class ChubFishingExpansionSystem {
                 item = new ItemFishingRod().setMaxDamage(480);
             } else if (kind == ExpansionItemKind.SONAR_CLIP_MODULE
                     || kind == ExpansionItemKind.IZH_PLANETA_2_SIDECAR) {
-                item = new MenuItem();
+                item = kind == ExpansionItemKind.IZH_PLANETA_2_SIDECAR
+                        ? new MotorcycleItem() : new MenuItem();
             } else {
                 item = new Item();
             }
@@ -519,6 +521,30 @@ public final class ChubFishingExpansionSystem {
         }
     }
 
+    private static class MotorcycleItem extends Item {
+        @Override
+        public net.minecraft.util.ActionResult<ItemStack> onItemRightClick(
+                World world, EntityPlayer player, net.minecraft.util.EnumHand hand) {
+            ItemStack stack = player.getHeldItem(hand);
+            if (!world.isRemote) {
+                EntityIzhPlaneta2 motorcycle = new EntityIzhPlaneta2(world);
+                motorcycle.setPosition(
+                        player.posX + player.getLookVec().x * 2.0D,
+                        player.posY,
+                        player.posZ + player.getLookVec().z * 2.0D);
+                motorcycle.rotationYaw = player.rotationYaw;
+                world.spawnEntity(motorcycle);
+                if (!player.capabilities.isCreativeMode) {
+                    stack.shrink(1);
+                }
+                ChubFishingAllSoundsBundle.playAction(player,
+                        ChubFishingAllSoundsBundle.ActionSound.MOTO_START, 1.0F, 1.0F);
+            }
+            return new net.minecraft.util.ActionResult<>(
+                    net.minecraft.util.EnumActionResult.SUCCESS, stack);
+        }
+    }
+
     @SideOnly(Side.CLIENT)
     private static void openMenu(EntityPlayer player) {
         Minecraft.getMinecraft().displayGuiScreen(new ComfortMenuGui(player));
@@ -547,8 +573,49 @@ public final class ChubFishingExpansionSystem {
         @Override
         public void drawScreen(int mouseX, int mouseY, float partialTicks) {
             drawDefaultBackground();
-            drawCenteredString(fontRenderer, "Панель рыбака и ИЖ Планета-2 с коляской",
-                    width / 2, height / 2 - 96, 0xFFFFFF);
+            int centerX = width / 2;
+            int top = height / 2 - 96;
+            drawRect(centerX - 180, top - 18, centerX + 180, top - 2, 0xFF17202A);
+            drawCenteredString(fontRenderer, "РАБОЧАЯ КАБИНА РЫБАКА",
+                    centerX, top - 14, 0xFFF2C94C);
+
+            drawRect(centerX - 180, top + 2, centerX - 18, top + 142, 0xB8212A31);
+            drawRect(centerX - 176, top + 6, centerX - 22, top + 138, 0xFF26333D);
+            drawCenteredString(fontRenderer, "ИЖ ПЛАНЕТА-2", centerX - 99, top + 12, 0xFFFFFFFF);
+
+            MotoState moto = getMoto(player);
+            String fuel = String.format(Locale.ROOT, "Бензин: %.1f / %.1f л",
+                    moto.fuelLiters, moto.maxFuelLiters);
+            String rods = "Удочки в коляске: " + moto.sidecarRods.size() + " / 6";
+            drawString(fontRenderer, fuel, centerX - 168, top + 34, 0xFFBFE3FF);
+            drawString(fontRenderer, rods, centerX - 168, top + 48, 0xFFBFE3FF);
+            drawRect(centerX - 168, top + 64, centerX - 28, top + 68, 0xFF11171B);
+            int fuelWidth = Math.round((moto.fuelLiters / moto.maxFuelLiters) * 140.0F);
+            drawRect(centerX - 168, top + 64, centerX - 168 + fuelWidth, top + 68, 0xFF44C77A);
+
+            ItemStack motorcycle = new ItemStack(
+                    ITEMS.get(ExpansionItemKind.IZH_PLANETA_2_SIDECAR));
+            itemRender.renderItemAndEffectIntoGUI(motorcycle, centerX - 126, top + 82);
+
+            drawRect(centerX - 12, top + 2, centerX + 180, top + 142, 0xB8212A31);
+            drawRect(centerX - 8, top + 6, centerX + 176, top + 138, 0xFF26333D);
+            drawCenteredString(fontRenderer, "СНАСТИ И ПОКЛЁВКА",
+                    centerX + 84, top + 12, 0xFFFFFFFF);
+            FightState fight = getFight(player);
+            String state = fight.active
+                    ? "Вываживание: " + fight.speciesName
+                    : fight.biteAlert ? "ПОКЛЁВКА!" : "Ожидание поклёвки";
+            drawString(fontRenderer, state, centerX + 2, top + 34, 0xFFF2C94C);
+            if (fight.active) {
+                drawString(fontRenderer,
+                        String.format(Locale.ROOT, "%.2f кг | %d см",
+                                fight.weightKg, fight.lengthCm),
+                        centerX + 2, top + 48, 0xFFBFE3FF);
+                drawRect(centerX + 2, top + 64, centerX + 168, top + 68, 0xFF11171B);
+                int tension = Math.round(MathHelper.clamp(fight.lineTension, 0.0F, 1.0F) * 166.0F);
+                drawRect(centerX + 2, top + 64, centerX + 2 + tension, top + 68,
+                        tension > 150 ? 0xFFE05252 : 0xFF44C77A);
+            }
             super.drawScreen(mouseX, mouseY, partialTicks);
         }
     }

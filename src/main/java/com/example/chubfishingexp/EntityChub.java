@@ -2,6 +2,9 @@ package com.example.chubfishingexp;
 
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAISwimming;
+import net.minecraft.entity.ai.EntityAIWander;
+import net.minecraft.entity.ai.EntityAIWatchClosest;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.passive.EntityWaterMob;
 import net.minecraft.world.World;
 
@@ -14,6 +17,8 @@ public class EntityChub extends EntityWaterMob {
     @Override
     protected void initEntityAI() {
         tasks.addTask(0, new EntityAISwimming(this));
+        tasks.addTask(1, new EntityAIWander(this, 0.55D));
+        tasks.addTask(2, new EntityAIWatchClosest(this, EntityPlayer.class, 6.0F));
     }
 
     @Override

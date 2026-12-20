@@ -33,7 +33,15 @@ public final class ChubFishing3DModelsBundle {
         } else if (id.startsWith("reel_")) {
             TACKLE_ITEMS.put(item, TackleType.REEL);
         } else if (id.startsWith("line_")) {
-            TACKLE_ITEMS.put(item, TackleType.REEL);
+            TACKLE_ITEMS.put(item, TackleType.LINE);
+        } else if (id.startsWith("bait_")) {
+            TACKLE_ITEMS.put(item, TackleType.BAIT);
+        } else if (id.startsWith("gb_") || id.startsWith("groundbait")) {
+            TACKLE_ITEMS.put(item, TackleType.GROUNDBAIT);
+        } else if (id.startsWith("float_") || id.startsWith("feather_float")) {
+            TACKLE_ITEMS.put(item, TackleType.FLOAT);
+        } else if (id.startsWith("sonar_") || id.equals("sonar_scanner")) {
+            TACKLE_ITEMS.put(item, TackleType.SONAR);
         } else {
             TACKLE_ITEMS.put(item, TackleType.ACCESSORY);
         }
@@ -47,6 +55,11 @@ public final class ChubFishing3DModelsBundle {
     private enum TackleType {
         ROD,
         REEL,
+        LINE,
+        BAIT,
+        GROUNDBAIT,
+        FLOAT,
+        SONAR,
         ACCESSORY
     }
 
@@ -54,6 +67,11 @@ public final class ChubFishing3DModelsBundle {
         private final AnimatedFish3DModel fishModel = new AnimatedFish3DModel();
         private final AnimatedRod3DModel rodModel = new AnimatedRod3DModel();
         private final AnimatedReel3DModel reelModel = new AnimatedReel3DModel();
+        private final AnimatedLine3DModel lineModel = new AnimatedLine3DModel();
+        private final AnimatedBait3DModel baitModel = new AnimatedBait3DModel();
+        private final AnimatedGroundbait3DModel groundbaitModel = new AnimatedGroundbait3DModel();
+        private final AnimatedFloat3DModel floatModel = new AnimatedFloat3DModel();
+        private final AnimatedSonar3DModel sonarModel = new AnimatedSonar3DModel();
         private final AnimatedAccessory3DModel accessoryModel = new AnimatedAccessory3DModel();
 
         @Override
@@ -103,6 +121,21 @@ public final class ChubFishing3DModelsBundle {
                         GlStateManager.scale(1.15F, 1.15F, 1.15F);
                         reelModel.renderAnimated(0.0625F, time * 0.45F,
                                 item.getRegistryName().getResourcePath().endsWith("fuego"));
+                    } else if (tackle == TackleType.LINE) {
+                        GlStateManager.scale(1.08F, 1.08F, 1.08F);
+                        lineModel.renderAnimated(0.0625F, time * 0.32F);
+                    } else if (tackle == TackleType.BAIT) {
+                        GlStateManager.scale(0.72F, 0.72F, 0.72F);
+                        baitModel.renderAnimated(0.0625F, time);
+                    } else if (tackle == TackleType.GROUNDBAIT) {
+                        GlStateManager.scale(0.88F, 0.88F, 0.88F);
+                        groundbaitModel.renderAnimated(0.0625F, time);
+                    } else if (tackle == TackleType.FLOAT) {
+                        GlStateManager.scale(0.82F, 0.82F, 0.82F);
+                        floatModel.renderAnimated(0.0625F, time);
+                    } else if (tackle == TackleType.SONAR) {
+                        GlStateManager.scale(0.92F, 0.92F, 0.92F);
+                        sonarModel.renderAnimated(0.0625F, time);
                     } else {
                         GlStateManager.scale(0.9F, 0.9F, 0.9F);
                         accessoryModel.renderAnimated(0.0625F, time);
@@ -234,6 +267,115 @@ public final class ChubFishing3DModelsBundle {
             handle.rotateAngleZ = rotorAngle * 0.5F;
             spool.rotateAngleZ = fuegoAccent ? 0.06F : 0.0F;
             body.render(scale);
+        }
+    }
+
+    public static final class AnimatedLine3DModel extends ModelBase {
+        private final ModelRenderer spool;
+        private final ModelRenderer sideA;
+        private final ModelRenderer sideB;
+
+        public AnimatedLine3DModel() {
+            textureWidth = 32;
+            textureHeight = 32;
+            spool = new ModelRenderer(this, 0, 0);
+            spool.addBox(-4.0F, -4.0F, -1.5F, 8, 8, 3);
+            sideA = new ModelRenderer(this, 16, 0);
+            sideA.addBox(-5.0F, -3.5F, -2.0F, 1, 7, 4);
+            sideB = new ModelRenderer(this, 16, 0);
+            sideB.addBox(4.0F, -3.5F, -2.0F, 1, 7, 4);
+            spool.addChild(sideA);
+            spool.addChild(sideB);
+        }
+
+        public void renderAnimated(float scale, float phase) {
+            spool.rotateAngleZ = phase;
+            spool.render(scale);
+        }
+    }
+
+    public static final class AnimatedBait3DModel extends ModelBase {
+        private final ModelRenderer ball;
+        private final ModelRenderer hook;
+
+        public AnimatedBait3DModel() {
+            textureWidth = 32;
+            textureHeight = 32;
+            ball = new ModelRenderer(this, 0, 0);
+            ball.addBox(-2.5F, -2.5F, -2.5F, 5, 5, 5);
+            hook = new ModelRenderer(this, 16, 0);
+            hook.addBox(-0.5F, 2.0F, -0.5F, 1, 5, 1);
+            hook.rotateAngleZ = 0.45F;
+            ball.addChild(hook);
+        }
+
+        public void renderAnimated(float scale, float time) {
+            ball.rotateAngleY = MathHelper.sin(time * 0.08F) * 0.12F;
+            ball.render(scale);
+        }
+    }
+
+    public static final class AnimatedGroundbait3DModel extends ModelBase {
+        private final ModelRenderer bucket;
+        private final ModelRenderer rim;
+
+        public AnimatedGroundbait3DModel() {
+            textureWidth = 32;
+            textureHeight = 32;
+            bucket = new ModelRenderer(this, 0, 0);
+            bucket.addBox(-3.5F, -3.0F, -3.5F, 7, 6, 7);
+            rim = new ModelRenderer(this, 0, 16);
+            rim.addBox(-4.0F, -4.0F, -4.0F, 8, 1, 8);
+            bucket.addChild(rim);
+        }
+
+        public void renderAnimated(float scale, float time) {
+            bucket.rotateAngleY = time * 0.035F;
+            bucket.render(scale);
+        }
+    }
+
+    public static final class AnimatedFloat3DModel extends ModelBase {
+        private final ModelRenderer body;
+        private final ModelRenderer antenna;
+
+        public AnimatedFloat3DModel() {
+            textureWidth = 32;
+            textureHeight = 32;
+            body = new ModelRenderer(this, 0, 0);
+            body.addBox(-2.0F, -4.0F, -2.0F, 4, 8, 4);
+            antenna = new ModelRenderer(this, 12, 0);
+            antenna.addBox(-0.5F, -10.0F, -0.5F, 1, 6, 1);
+            body.addChild(antenna);
+        }
+
+        public void renderAnimated(float scale, float time) {
+            body.rotateAngleZ = MathHelper.sin(time * 0.12F) * 0.08F;
+            body.render(scale);
+        }
+    }
+
+    public static final class AnimatedSonar3DModel extends ModelBase {
+        private final ModelRenderer unit;
+        private final ModelRenderer screen;
+        private final ModelRenderer handle;
+
+        public AnimatedSonar3DModel() {
+            textureWidth = 32;
+            textureHeight = 32;
+            unit = new ModelRenderer(this, 0, 0);
+            unit.addBox(-4.0F, -3.0F, -2.0F, 8, 6, 4);
+            screen = new ModelRenderer(this, 0, 16);
+            screen.addBox(-3.0F, -2.0F, -2.5F, 6, 4, 1);
+            handle = new ModelRenderer(this, 16, 16);
+            handle.addBox(-1.0F, 3.0F, -1.0F, 2, 5, 2);
+            unit.addChild(screen);
+            unit.addChild(handle);
+        }
+
+        public void renderAnimated(float scale, float time) {
+            unit.rotateAngleY = MathHelper.sin(time * 0.06F) * 0.10F;
+            unit.render(scale);
         }
     }
 
